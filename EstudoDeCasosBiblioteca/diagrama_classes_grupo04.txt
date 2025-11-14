@@ -1,0 +1,99 @@
+@startuml
+skin rose
+
+class Livro{
+- int codigo
+- String isbn
+- String titulo
+- CategoriaLivro categoriaLivro
+- String autores
+- String palavrasChave
+- Date dataPublicacao
+- int numeroEdicao
+- String editora
+- int numeroDePaginas
++ Livro()
+}
+
+class CategoriaLivro{
+- int codigoCategoriaLivro
+- String descricao
+- float taxaDiariaDeMulta
+- int prazoMaximoLivro
++ CategoriaLivro()
+}
+
+class Endereco{
+- String rua
+- int numero
+- String bairro
+- String cep
+- String cidade
+- String estado
++ Endereco()
+}
+
+class Leitor{
+- String nome
+- Endereco endereco
+- String telefone
+- String email
+- String cpf
+- CategoriaLeitor catLeitor
+- Date dataNascimento
++ Leitor()
+}
+
+class CategoriaLeitor{
+- int codigoCategoriaLeitor
+- String descricao
+- int prazoMaximoLeitor
++ CategoriaLeitor
+}
+
+class Funcionario{
+- String nome
+- Endereco endereco
+- String telefone
+- Date dataNascimento
++ Funcionario()
+}
+
+class Devolucao{
+- int idCopiaObra
+- Date dataDevolucao
++ Devolucao()
+}
+
+class Emprestimo{
+- Date dataEmprestimo
+- Date dataPrevistaDevolucao
+- Leitor leitor
+- Funcionario funcionario
+- Livro livro
++ Emprestimo()
+}
+
+class Multa{
+- int diasDeAtraso
+- double valorTotal
+- boolean status
++ Multa()
+}
+
+Leitor "0..*" <--> "1" CategoriaLeitor: possui <
+Livro "0..*" <--> "1" CategoriaLivro: possui <
+
+Endereco "1..*" <--* "1" Leitor: possui <
+Endereco "1..*" <--* "1" Funcionario: possui <
+
+Leitor "1" <--> "1..*" Emprestimo: solicita >
+Leitor "1" <--> "1..*" Devolucao: solicita >
+
+Funcionario "0..1" <--> "0..*" Emprestimo: registra >
+
+Emprestimo "1" <----> "1" Livro: possui >
+Devolucao "1" --> "0..1" Multa: gera >
+
+@enduml
+

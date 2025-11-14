@@ -1,0 +1,8 @@
+Nome da empresa: BUSca
+
+Integrantes:
+Murilo - Fundador/CEO: Como o líder da BUSca, ele procura o crescimento da empresa gerenciando parcerias e relações com investidores.
+
+Guilherme - Diretor de Tecnologia: Responsável por supervisionar o desenvolvimento técnico dos painéis interativos, garantindo sua robustez e funcionalidade.
+
+Gustavo - Diretor de Design: Cria interfaces intuitivas para os painéis, focando na experiência dos usuários.
